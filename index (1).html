@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Ahmed</title>
+<meta name="claude:search" content="A small gift page for Ahmed: a heart draws itself from his name around a boy with two rabbits, then a sweet question. Yes releases red kiss marks and hearts.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Sacramento&family=Tajawal:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--ink:#221c4a;--heart:#e0356f;color-scheme:light}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.15rem/1.7 Tajawal,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1rem;overflow:hidden}
+h1{font:400 3.8rem/1.2 Sacramento,Lalezar,cursive;margin:0;color:#f2b900;-webkit-text-stroke:1px #7a5a00;text-shadow:0 0 8px #ffe34d,0 0 20px #ffe34d;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 12px #ffe34d,0 0 34px #ffd000}}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
+.heart{position:relative;width:min(90vw,340px);aspect-ratio:1;--scarf:#0d5c56;--dress:#d98a00;--cat:#3b2314}
+canvas{width:100%;height:100%}
+.heart svg{position:absolute;left:28%;top:31%;width:40%}
+p{margin:0;padding:0 1rem}
+.row{display:flex;gap:1rem;min-height:56px}
+button{font:inherit;padding:.5rem 2rem;border-radius:99px;border:2px solid var(--heart);background:var(--heart);color:#fff;cursor:pointer;transition:transform .15s}
+#no{background:var(--bg);color:var(--ink)}
+.fly{position:fixed;bottom:-50px;pointer-events:none;color:#d6001c;animation:up linear forwards}
+.fly b{display:inline-block;font-weight:400}
+.fly.bf b{animation:flap .35s ease-in-out infinite alternate}
+@keyframes up{25%{transform:translate(30px,-30vh)}50%{transform:translate(-30px,-60vh)}75%{transform:translate(25px,-90vh)}100%{transform:translate(-10px,-120vh)}}
+@keyframes flap{to{transform:scaleX(.35)}}
+</style>
+</head>
+<body>
+<h1>Ahmed</h1>
+<div class="heart"><canvas id="c" width="680" height="680" aria-label="A heart drawn with the name Ahmed"></canvas>
+<svg viewBox="0 0 200 200" role="img" aria-label="A boy holding a white rabbit while a black rabbit hops up at his feet" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="100" cy="42" r="18"/>
+<path fill="#111" d="M82 40C80 20 98 16 108 22C120 22 122 34 118 42C112 30 96 36 82 40Z"/>
+<path d="M92 60L76 70L70 112M108 60L124 70L128 112M82 68L84 122H116L118 68M86 122L82 184H72M114 122L116 184H126M100 122V140"/>
+<g fill="#fff"><ellipse cx="102" cy="100" rx="17" ry="14"/><ellipse cx="86" cy="72" rx="4" ry="12" transform="rotate(-18 86 72)"/><ellipse cx="97" cy="71" rx="4" ry="12" transform="rotate(8 97 71)"/><circle cx="91" cy="88" r="10"/><path d="M70 112Q92 124 108 108M128 112Q122 118 116 108"/></g>
+<g fill="#111"><ellipse cx="146" cy="166" rx="12" ry="20" transform="rotate(20 146 166)"/><circle cx="137" cy="141" r="10"/><ellipse cx="138" cy="122" rx="4" ry="12" transform="rotate(-8 138 122)"/><ellipse cx="149" cy="124" rx="4" ry="12" transform="rotate(28 149 124)"/><circle cx="159" cy="178" r="5"/><path stroke-width="6" d="M138 158L119 148M148 184H134"/></g>
+</svg></div>
+<p id="q">I wrote this code just for you. Do you like it?</p>
+<div class="row"><button id="yes">Yes</button><button id="no">No</button></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const N=46;let i=0;
+function draw(){
+ const t=i/N*Math.PI*2;
+ const px=340+19*16*Math.sin(t)**3;
+ const py=310-19*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+ x.fillStyle='#111';
+ x.font='48px Sacramento, cursive';x.textAlign='center';x.fillText('Ahmed',px,py);
+ if(++i<N)setTimeout(draw,60);
+}
+document.fonts.load('48px Sacramento').then(draw,draw);
+const no=document.getElementById('no');let n=0;
+function run(e){e.preventDefault();n++;
+ no.style.transform=`translate(${(n%2?1:-1)*(20+Math.random()*60)}px,${-Math.random()*160}px)`;}
+no.addEventListener('pointerenter',run);no.addEventListener('pointerdown',run);
+document.getElementById('yes').onclick=()=>{
+ document.getElementById('q').textContent='I knew it. Your smile was the most important line of code.';
+ no.hidden=true;
+ for(let k=0;k<60;k++){
+  const s=document.createElement('span'),bf=k%2===0,b=document.createElement('b');
+  s.className=bf?'fly bf':'fly';s.setAttribute('aria-hidden','true');
+  b.textContent=bf?'\ud83d\udc8b':'\u2764\ufe0f';s.appendChild(b);
+  s.style.left=Math.random()*92+'vw';
+  s.style.fontSize=(bf?26:14)+Math.random()*16+'px';
+  s.style.animationDuration=3+Math.random()*3+'s';
+  s.style.animationDelay=Math.random()*2.5+'s';
+  s.onanimationend=e=>{if(e.animationName==='up')s.remove()};
+  document.body.appendChild(s);
+ }
+};
+</script>
+</body>
+</html>
